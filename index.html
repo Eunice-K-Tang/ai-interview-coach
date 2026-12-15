@@ -460,39 +460,6 @@
       margin-top: 4px;
     }
 
-    /* Live Mic Volume Meter */
-    .vu-wrap {
-      background: #F1F5F9;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .vu-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .vu-track {
-      height: 10px;
-      background: #CBD5E1;
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .vu-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #10B981, var(--ust-gold));
-      transition: width 0.08s linear;
-    }
-
     .cam-stage {
       position: relative;
       background: #0F172A;
@@ -583,7 +550,7 @@
   <header>
     <div class="brand-block">
       <h1>AI Interview Coach <span class="badge-gold">Live Hybrid Acoustic + Vision Engine</span></h1>
-      <p>Captures spoken words, acoustic vocal hesitations ("umm / amm / uh"), pause gaps &amp; webcam alignment in real time</p>
+      <p>Captures spoken words, acoustic vocal hesitations ("amm / um / uh"), pause gaps &amp; webcam alignment in real time</p>
     </div>
 
     <div class="live-control-bar">
@@ -607,7 +574,7 @@
       <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">
         <span class="tab-step">02 · Real-Time Speech &amp; Hesitations</span>
         <span class="tab-title">Vocal Delivery &amp; Pacing</span>
-        <span class="tab-sub">Live WPM, "umm/amm" acoustic detector &amp; 1.5s pauses</span>
+        <span class="tab-sub">Live WPM, "amm/um" acoustic detector &amp; 1.5s pauses</span>
       </button>
 
       <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">
@@ -629,7 +596,7 @@
         <div class="impression-quote">
           <h3 id="headlineVerdict">Interviewer Takeaway: "Clear ownership, slightly rushed on technical details"</h3>
           <p id="summaryNarrative">
-            Click <strong>Start Live Session (Mic + Cam)</strong> at the top right, speak for 15–30 seconds (try saying "umm... umm..." too!), and click <strong>Stop &amp; Generate Report</strong> to update this executive summary with your live performance.
+            Click <strong>Start Live Session (Mic + Cam)</strong> at the top right, speak for 15–30 seconds (try saying "amm... amm..." too!), and click <strong>Stop &amp; Generate Report</strong> to update this executive summary with your live performance.
           </p>
         </div>
       </div>
@@ -645,7 +612,7 @@
         </div>
         <div class="kpi-box">
           <div class="kpi-val" id="execFillers">2 Fillers</div>
-          <div class="kpi-lbl">Hesitations ("umm/amm/like")</div>
+          <div class="kpi-lbl">Hesitations ("amm/um/like")</div>
         </div>
       </div>
 
@@ -679,7 +646,7 @@
           <div id="improvementsList">
             <div class="feedback-item feedback-growth">
               <strong>1. Trim Vocal Hesitations &amp; Hedging Words</strong>
-              Replace "umm / amm / kind of" with a confident half-second silent pause while organizing your next point.
+              Replace "amm / um / kind of" with a confident half-second silent pause while organizing your next point.
             </div>
             <div class="feedback-item feedback-growth">
               <strong>2. Bridge Thinking Pauses Smoothly</strong>
@@ -697,7 +664,7 @@
         <div class="transcript-box" id="execTranscriptBox">
           "During my summer internship in Kowloon Tong, I engineered a prototype that analyzes real-time acoustic telemetry. While standard tools misclassify code-switching, our workflow reduces errors by 38%. Specifically, I coordinated four teammates to audit latency thresholds. As a result, we ensured fair evaluation metrics for international candidates."
         </div>
-        <p class="note-tag">Blue = structural signposts | Yellow = lexical fillers ("like", "basically") | Orange = acoustic vocal hesitations ("umm / amm / uh").</p>
+        <p class="note-tag">Blue = structural signposts | Yellow = lexical fillers ("like", "basically") | Orange = acoustic vocal hesitations ("amm / um / uh").</p>
       </div>
     </section>
 
@@ -706,32 +673,18 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-header gold">
-            <h2>Live Speech-to-Text &amp; "Umm / Amm" Detector</h2>
+            <h2>Live Speech-to-Text &amp; "Amm / Um" Detector</h2>
             <span style="font-size:0.8rem; color:var(--ust-gold); font-weight:600;">Hybrid STT + Acoustic Audio</span>
           </div>
 
           <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
-            Standard browser STT filters out "umm" and "uh"—so our hybrid Web Audio detector listens directly to raw mic bursts to flag non-lexical vocal hesitations alongside spoken filler words.
+            Standard browser STT filters out "amm" and "uh"—so our hybrid Web Audio detector listens directly to raw mic bursts to flag non-lexical vocal hesitations alongside spoken filler words.
           </p>
 
           <div class="btn-group">
             <button id="btnStartStt" class="btn btn-gold" onclick="startAudioAndSpeech()">Start Live Mic &amp; STT</button>
             <button id="btnStopStt" class="btn btn-outline" onclick="stopAudioAndSpeech()" disabled>Stop Mic</button>
             <button class="btn btn-blue" onclick="generateLiveReport()">Send Live Speech to Tab 1 Report</button>
-          </div>
-
-          <!-- Live Mic Input Meter & Sensitivity Slider -->
-          <div class="vu-wrap">
-            <div class="vu-header">
-              <span>Live Mic Vocal Level: <strong id="vuLevelNum">0</strong> (Trigger Threshold: <strong id="threshValLabel">9</strong>)</span>
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
-                <span>Sensitivity:</span>
-                <input type="range" id="micSensitivitySlider" min="4" max="25" value="9" oninput="updateMicThreshold(this.value)" style="width:90px;" />
-              </label>
-            </div>
-            <div class="vu-track">
-              <div class="vu-fill" id="vuMeterFill"></div>
-            </div>
           </div>
 
           <div class="kpi-row">
@@ -741,11 +694,11 @@
             </div>
             <div class="kpi-box gold">
               <div class="kpi-val" id="fillerVal">0</div>
-              <div class="kpi-lbl">Total Fillers + "Umm/Amm"</div>
+              <div class="kpi-lbl">Total Fillers + "Amm/Um"</div>
             </div>
             <div class="kpi-box gold">
               <div class="kpi-val" id="vocalHesitationVal">0</div>
-              <div class="kpi-lbl">Acoustic "Umm/Uh" Bursts</div>
+              <div class="kpi-lbl">Acoustic "Amm/Uh" Bursts</div>
             </div>
           </div>
 
@@ -762,7 +715,7 @@
           </div>
 
           <div class="transcript-box" id="liveTranscript">
-            Click "Start Live Mic &amp; STT" above and try saying "umm... umm... umm..." or speaking a sentence to see real-time detection...
+            Click "Start Live Mic &amp; STT" above and try saying "amm... amm... amm..." or speaking a sentence to see real-time detection...
           </div>
         </div>
 
@@ -773,7 +726,7 @@
           </div>
 
           <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
-            Tracks raw microphone volume every 100ms—detecting both <strong>short non-word vocalizations ("umm / amm / uh")</strong> and <strong>silent pauses &gt; 1.5 seconds</strong>.
+            Tracks raw microphone volume every 100ms—detecting both <strong>short non-word vocalizations ("amm / uh")</strong> and <strong>silent pauses &gt; 1.5 seconds</strong>.
           </p>
 
           <div class="kpi-row" style="grid-template-columns: 1fr 1fr;">
@@ -788,12 +741,12 @@
           </div>
 
           <div id="vadStatusBanner" class="feedback-item" style="background:#F8FAFC; border-left:4px solid var(--ust-silver); color:var(--text-main);">
-            <strong>Mic Status:</strong> Idle — start live mic to track real-time speaking, "umm/amm" sounds &amp; silence gaps.
+            <strong>Mic Status:</strong> Idle — start live mic to track real-time speaking, "amm/um" sounds &amp; silence gaps.
           </div>
 
           <div class="feedback-item feedback-growth" style="margin-top:12px;">
-            <strong>How to Test "Umm / Amm" Detection:</strong>
-            Click <strong>Start Live Mic &amp; STT</strong>, check that the green <strong>Live Mic Vocal Level</strong> bar moves when you hum, and say <em>“umm... umm... umm...”</em> with brief pauses between each sound. Each burst logs an orange <code>[umm/amm]</code> tag immediately.
+            <strong>How to Test "Amm / Um" Detection:</strong>
+            Click <strong>Start Live Mic &amp; STT</strong>, pause briefly, and say <em>“amm... amm... amm...”</em>. Even when Chrome STT suppresses non-words, our acoustic burst detector logs each vocal hesitation live.
           </div>
         </div>
       </div>
@@ -888,22 +841,14 @@
     };
 
     const FILLERS = [
-      "um", "umm", "uh", "uhh", "amm", "am", "erm", "ah", "eh", "hmm", "hm",
+      "um", "uh", "amm", "am", "erm", "ah", "eh", "hmm",
       "like", "basically", "kind of", "sort of", "maybe", "actually", "just", "you know"
     ];
-    const NON_LEXICAL_ONLY = new Set(["um", "umm", "uh", "uhh", "amm", "am", "erm", "ah", "eh", "hmm", "hm"]);
-
     const SIGNPOSTS = [
       "first", "second", "third", "finally", "specifically", "for example",
       "as a result", "therefore", "however", "while", "during my", "in summary",
       "to conclude", "the main", "because", "consequently", "overall"
     ];
-
-    let micThreshold = 9;
-    function updateMicThreshold(val) {
-      micThreshold = Number(val);
-      document.getElementById("threshValLabel").textContent = val;
-    }
 
     function switchTab(tabId) {
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -963,8 +908,7 @@
     let micStream = null;
     let vadInterval = null;
     let lastSoundTime = Date.now();
-    let lastConfirmedLexicalWordTime = 0;
-    let lastCommittedWordCount = 0;
+    let lastSttWordTime = Date.now();
     let voiceBurstStart = null;
     let inVoiceBurst = false;
     let inLongPause = false;
@@ -1011,7 +955,7 @@
 
       const combinedHtml = [html, acousticTags].filter(Boolean).join(" ");
       document.getElementById("liveTranscript").innerHTML =
-        combinedHtml || "Listening... speak or say 'umm / amm' to test live detection.";
+        combinedHtml || "Listening... speak or say 'amm / um' to test live detection.";
     }
 
     async function startAudioAndSpeech() {
@@ -1026,8 +970,7 @@
       recognition.interimResults = true;
       recognition.lang = "en-US";
       sttStartTime = Date.now();
-      lastConfirmedLexicalWordTime = 0;
-      lastCommittedWordCount = 0;
+      lastSttWordTime = Date.now();
 
       recognition.onresult = event => {
         let fullText = "";
@@ -1037,16 +980,10 @@
         fullText = fullText.trim();
         if (!fullText) return;
 
-        const words = fullText.split(/\s+/);
-        // Only mark as real lexical speech if new non-filler words were actually recognized
-        const meaningfulWords = words.filter(w => !NON_LEXICAL_ONLY.has(w.toLowerCase().replace(/[^a-z]/g, "")));
-        if (meaningfulWords.length > lastCommittedWordCount) {
-          lastConfirmedLexicalWordTime = Date.now();
-          lastCommittedWordCount = meaningfulWords.length;
-        }
-
+        lastSttWordTime = Date.now();
         sessionState.hasLiveSpeech = true;
         sessionState.transcript = fullText;
+        const words = fullText.split(/\s+/);
         sessionState.wordCount = words.length;
 
         const elapsedMins = Math.max(0.08, (Date.now() - sttStartTime) / 60000);
@@ -1065,7 +1002,7 @@
 
       recognition.start();
 
-      // Hybrid Web Audio Acoustic Detector (catches "umm / amm / uh" even when STT drops them)
+      // Hybrid Web Audio Acoustic Detector (catches "amm / um / uh" even when STT drops them)
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1082,19 +1019,15 @@
 
         vadInterval = setInterval(() => {
           analyser.getByteFrequencyData(data);
-          // Focus on vocal fundamental & low formants (80Hz - 1400Hz) where "umm/amm" resonates strongest
+          // Focus on vocal fundamental/formant bins (100Hz - 1500Hz)
           let vocalSum = 0;
-          for (let i = 1; i < 34; i++) vocalSum += data[i];
-          const avgVocal = Math.round(vocalSum / 33);
-
-          // Update live VU meter UI
-          document.getElementById("vuLevelNum").textContent = avgVocal;
-          document.getElementById("vuMeterFill").style.width = Math.min(100, avgVocal * 2) + "%";
+          for (let i = 2; i < 36; i++) vocalSum += data[i];
+          const avgVocal = vocalSum / 34;
 
           const banner = document.getElementById("vadStatusBanner");
           const now = Date.now();
 
-          if (avgVocal >= micThreshold) {
+          if (avgVocal > 18) {
             lastSoundTime = now;
             inLongPause = false;
 
@@ -1105,23 +1038,23 @@
 
             banner.style.background = "#ECFDF5";
             banner.style.borderLeftColor = "#10B981";
-            banner.innerHTML = `<strong>Voice Active (Level ${avgVocal}):</strong> Vocal sound detected.`;
+            banner.innerHTML = "<strong>Voice Active:</strong> Vocal energy detected.";
           } else {
-            // When a vocal burst (140ms - 1400ms) finishes and no new real lexical word was committed during it,
-            // log it immediately as an "umm / amm / uh" vocal hesitation!
+            // When a short vocal burst (180ms - 950ms) ends AND STT produced no new word in the last 900ms,
+            // classify it as a non-lexical hesitation ("amm / um / uh")!
             if (inVoiceBurst && voiceBurstStart) {
               const burstMs = now - voiceBurstStart;
-              const noNewRealWordDuringBurst = (lastConfirmedLexicalWordTime < voiceBurstStart);
+              const sinceLastWordMs = now - lastSttWordTime;
 
-              if (burstMs >= 140 && burstMs <= 1400 && noNewRealWordDuringBurst) {
+              if (burstMs >= 160 && burstMs <= 1100 && sinceLastWordMs > 850) {
                 sessionState.hasLiveSpeech = true;
                 sessionState.vocalHesitationCount++;
-                sessionState.acousticLogMarkers.push(`[umm/amm #${sessionState.vocalHesitationCount}]`);
+                sessionState.acousticLogMarkers.push(`[amm/um #${sessionState.vocalHesitationCount}]`);
                 renderCombinedTranscript();
 
                 banner.style.background = "#FFF7ED";
                 banner.style.borderLeftColor = "#EA580C";
-                banner.innerHTML = `<strong>Vocal Hesitation Caught ("umm / amm"):</strong> Logged burst #${sessionState.vocalHesitationCount} (${(burstMs / 1000).toFixed(1)}s).`;
+                banner.innerHTML = `<strong>Vocal Hesitation Caught ("amm / um"):</strong> Logged burst #${sessionState.vocalHesitationCount} (${(burstMs / 1000).toFixed(1)}s).`;
               }
             }
             inVoiceBurst = false;
@@ -1145,7 +1078,7 @@
 
       document.getElementById("btnStartStt").disabled = true;
       document.getElementById("btnStopStt").disabled = false;
-      document.getElementById("liveTranscript").textContent = "Listening... speak or say 'umm / amm' to test live detection.";
+      document.getElementById("liveTranscript").textContent = "Listening... speak or say 'amm / um' to test live detection.";
     }
 
     function stopAudioAndSpeech() {
@@ -1154,8 +1087,6 @@
         recognition = null;
       }
       clearInterval(vadInterval);
-      document.getElementById("vuLevelNum").textContent = "0";
-      document.getElementById("vuMeterFill").style.width = "0%";
       if (micStream) {
         micStream.getTracks().forEach(t => t.stop());
         micStream = null;
@@ -1334,9 +1265,9 @@
         }
 
         if (totalFillers === 0) {
-          strengths.push(`<strong>Zero Vocal Hesitations or Filler Words</strong>You spoke cleanly without "umm", "amm", or "like", giving your claims strong authority.`);
+          strengths.push(`<strong>Zero Vocal Hesitations or Filler Words</strong>You spoke cleanly without "amm", "um", or "like", giving your claims strong authority.`);
         } else {
-          improvements.push(`<strong>Reduce Vocal Hesitations &amp; Fillers (${totalFillers} Total: ${sessionState.vocalHesitationCount} "umm/amm" bursts, ${sessionState.lexicalFillerCount} filler words)</strong>Replace vocalized pauses with a calm silent breath.`);
+          improvements.push(`<strong>Reduce Vocal Hesitations &amp; Fillers (${totalFillers} Total: ${sessionState.vocalHesitationCount} "amm/um" bursts, ${sessionState.lexicalFillerCount} filler words)</strong>Replace vocalized pauses with a calm silent breath.`);
         }
 
         if (pauses > 0) {
