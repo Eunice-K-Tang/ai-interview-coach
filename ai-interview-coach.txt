@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Coach | Student Career Readiness</title>
+  <style>
+    :root {
+      --ust-blue: #003366;
+      --ust-gold: #996600;
+      --ust-yellow: #CC9900;
+      --ust-silver: #888888;
+      --ust-lightblue: #5588F1;
+      --bg-page: #F4F6F9;
+      --bg-card: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #5A6577;
+      --border-light: #DCE3EC;
+      --success-bg: #ECFDF5;
+      --success-border: #10B981;
+      --success-text: #065F46;
+      --warn-bg: #FFFBEB;
+      --warn-border: #CC9900;
+      --warn-text: #78350F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, var(--ust-blue) 0%, #002244 100%);
+      color: #FFFFFF;
+      padding: 24px 32px;
+      border-bottom: 4px solid var(--ust-gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-block h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-gold {
+      background-color: var(--ust-gold);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .brand-block p {
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .session-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #F8FAFC;
+    }
+
+    .session-pill strong {
+      color: #FDE68A;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Color-Coded Problem-Centric Navigation Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .tab-step {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .tab-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .tab-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Tab 1 Color Theme: UST Blue (#003366) */
+    .tab-btn[data-tab="tab1"] .tab-step { color: var(--ust-blue); }
+    .tab-btn[data-tab="tab1"].active {
+      border-color: var(--ust-blue);
+      background: #F0F5FA;
+      box-shadow: 0 4px 14px rgba(0, 51, 102, 0.12);
+    }
+    .tab-btn[data-tab="tab1"].active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 6px;
+      background: var(--ust-blue);
+    }
+
+    /* Tab 2 Color Theme: UST Gold (#996600) */
+    .tab-btn[data-tab="tab2"] .tab-step { color: var(--ust-gold); }
+    .tab-btn[data-tab="tab2"].active {
+      border-color: var(--ust-gold);
+      background: #FCF9F2;
+      box-shadow: 0 4px 14px rgba(153, 102, 0, 0.12);
+    }
+    .tab-btn[data-tab="tab2"].active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 6px;
+      background: var(--ust-gold);
+    }
+
+    /* Tab 3 Color Theme: Light Blue (#5588F1) */
+    .tab-btn[data-tab="tab3"] .tab-step { color: #2B62D6; }
+    .tab-btn[data-tab="tab3"].active {
+      border-color: var(--ust-lightblue);
+      background: #F2F6FF;
+      box-shadow: 0 4px 14px rgba(85, 136, 241, 0.14);
+    }
+    .tab-btn[data-tab="tab3"].active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 6px;
+      background: var(--ust-lightblue);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-header h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ust-blue);
+    }
+
+    .card-header.gold h2 { color: var(--ust-gold); }
+    .card-header.lblue h2 { color: #2B62D6; }
+
+    /* Executive Impression Banner */
+    .impression-hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: linear-gradient(to right, #F0F5FA, #FFFFFF);
+      border-left: 5px solid var(--ust-blue);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(var(--ust-blue) 0% 82%, #DCE3EC 82% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .score-inner {
+      width: 76px;
+      height: 76px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ust-blue);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 0.68rem;
+      color: var(--ust-silver);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .impression-quote h3 {
+      font-size: 1.08rem;
+      color: var(--ust-blue);
+      margin-bottom: 6px;
+    }
+
+    .impression-quote p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    /* Coaching Lists */
+    .feedback-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-strength {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-growth {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .feedback-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Metric Pills */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .kpi-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ust-blue);
+    }
+
+    .kpi-box.gold .kpi-val { color: var(--ust-gold); }
+    .kpi-box.lblue .kpi-val { color: #2B62D6; }
+
+    .kpi-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-blue { background: var(--ust-blue); color: #FFFFFF; }
+    .btn-gold { background: var(--ust-gold); color: #FFFFFF; }
+    .btn-lblue { background: var(--ust-lightblue); color: #FFFFFF; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--ust-silver);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    /* Interactive Textareas & Transcripts */
+    textarea, .transcript-box {
+      width: 100%;
+      min-height: 115px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.92rem;
+      background: #FAFBFD;
+      color: var(--text-main);
+      resize: vertical;
+    }
+
+    .transcript-box {
+      overflow-y: auto;
+      line-height: 1.65;
+    }
+
+    .highlight-filler {
+      background: #FDE68A;
+      color: #78350F;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .highlight-signpost {
+      background: #DBEAFE;
+      color: #1E40AF;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Pacing Gauge */
+    .pace-bar-wrap {
+      margin: 14px 0;
+    }
+
+    .pace-track {
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pace-sweet-spot {
+      position: absolute;
+      left: 35%;
+      width: 30%;
+      top: 0; bottom: 0;
+      background: rgba(16, 185, 129, 0.35);
+    }
+
+    .pace-marker {
+      position: absolute;
+      top: -2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ust-gold);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      left: 52%;
+      transition: left 0.3s ease;
+    }
+
+    .pace-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Webcam Stage */
+    .cam-stage {
+      position: relative;
+      background: #0F172A;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+    }
+
+    .cam-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .eye-guide-box {
+      position: absolute;
+      top: 18%;
+      left: 32%;
+      width: 36%;
+      height: 32%;
+      border: 2px dashed var(--ust-yellow);
+      border-radius: 10px;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .eye-guide-label {
+      background: rgba(0, 51, 102, 0.85);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 0 0 6px 6px;
+      font-weight: 600;
+    }
+
+    .timer-overlay {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FDE68A;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ust-gold);
+    }
+
+    .note-tag {
+      font-size: 0.78rem;
+      color: var(--ust-silver);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .tab-bar, .grid-2, .grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .impression-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-block">
+      <h1>AI Interview Coach <span class="badge-gold">Student Readiness Prototype</span></h1>
+      <p>Translating speech, pacing, and camera telemetry into actionable interview coaching</p>
+    </div>
+    <div class="session-pill">
+      Active Demo Profile: <strong>UG Capstone Candidate (HKUST)</strong>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Problem-Centric Navigation Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1')">
+        <span class="tab-step">01 · Executive Summary</span>
+        <span class="tab-title">Interviewer First Impression</span>
+        <span class="tab-sub">What stood out &amp; top coaching actions</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">
+        <span class="tab-step">02 · Speech &amp; Clarity</span>
+        <span class="tab-title">Vocal Delivery &amp; Pacing</span>
+        <span class="tab-sub">Speaking speed, pauses &amp; confident phrasing</span>
+      </button>
+
+      <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">
+        <span class="tab-step">03 · Virtual Presence</span>
+        <span class="tab-title">Non-Verbal Confidence &amp; Gaze</span>
+        <span class="tab-sub">Camera eye-contact &amp; note-reading check</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: INTERVIEWER FIRST IMPRESSION -->
+    <section id="tab1" class="tab-panel active">
+      <div class="impression-hero">
+        <div class="score-ring">
+          <div class="score-inner">
+            <span class="score-num">82%</span>
+            <span class="score-label">Readiness</span>
+          </div>
+        </div>
+        <div class="impression-quote">
+          <h3>Interviewer Takeaway: "Strong technical ownership, slightly rushed under pressure"</h3>
+          <p>“You projected clear confidence and maintained steady camera contact when explaining your Kowloon Tong internship project. However, when asked about team challenges, your speaking pace jumped by <strong>22%</strong> and your gaze shifted downward—signaling slight nervousness.”</p>
+        </div>
+      </div>
+
+      <div class="grid-equal">
+        <div class="card">
+          <div class="card-header">
+            <h2>3 Key Strengths Observed</h2>
+            <span class="note-tag">Keep Doing This</span>
+          </div>
+          <div class="feedback-item feedback-strength">
+            <strong>1. Clear Project Framing &amp; Signposting</strong>
+            You opened with a structured summary ("Specifically, I coordinated four teammates..."), making it easy for non-technical panelists to follow your impact.
+          </div>
+          <div class="feedback-item feedback-strength">
+            <strong>2. Quantified Results</strong>
+            Highlighting a "38% reduction in transcription errors" anchored your technical claim in concrete evidence.
+          </div>
+          <div class="feedback-item feedback-strength">
+            <strong>3. Strong Opening Eye Contact (88%)</strong>
+            During your first 30 seconds, your gaze stayed locked near the webcam lens, establishing immediate warmth and credibility.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>2 High-Impact Improvements</h2>
+            <span class="note-tag">Next Practice Focus</span>
+          </div>
+          <div class="feedback-item feedback-growth">
+            <strong>1. Slow Down on Technical Transitions (178 WPM → 145 WPM)</strong>
+            Your pace accelerated when listing technical metrics ("latency thresholds, vocal pacing, evaluation metrics"). Add a half-second breath between items so interviewers can absorb them.
+          </div>
+          <div class="feedback-item feedback-growth">
+            <strong>2. Avoid Looking Down at Notes During Follow-Ups</strong>
+            Your camera alignment dropped to 54% in the final 15 seconds while checking off-screen notes. Keep bullet prompts taped right beside your webcam lens.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Answer Structure &amp; Clarity Check (STAR / Signpost Audit)</h2>
+          <span class="note-tag">Helps interviewers follow your logic</span>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+          Test any draft interview answer below to see if you use clear transition phrases ("signposts") that prevent rambling.
+        </p>
+        <textarea id="signpostInput">Good morning panel members. During my summer internship in Kowloon Tong, I engineered a prototype that analyzes acoustic telemetry. While standard tools misclassify Cantonese-English code-switching, our workflow reduces errors by 38%. Specifically, I coordinated four teammates to audit latency thresholds and calibrate vocal pacing. As a result, we ensured fair evaluation metrics for international candidates.</textarea>
+        <div class="btn-group">
+          <button class="btn btn-blue" onclick="runSignpostAudit()">Analyze Answer Structure</button>
+          <button class="btn btn-outline" onclick="loadSamplePitch()">Reset Sample Answer</button>
+        </div>
+        <div id="signpostResult" style="font-size:0.9rem; font-weight:600; color:var(--ust-blue); margin-top:6px;">
+          Detected 4 clear structural signposts ("During my...", "While...", "Specifically...", "As a result..."). High clarity for interviewers.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCAL DELIVERY & PACING -->
+    <section id="tab2" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header gold">
+            <h2>Live Speaking Pace &amp; Filler Word Coach</h2>
+            <span class="note-tag">Chrome / Edge Mic</span>
+          </div>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+            Practice answering a question out loud. We highlight rushing (above 160 WPM) and hesitant filler words so you sound calm and authoritative.
+          </p>
+          <div class="btn-group">
+            <button class="btn btn-gold" id="btnStartStt" onclick="startSpeechCoach()">Start Live Voice Practice</button>
+            <button class="btn btn-outline" id="btnStopStt" onclick="stopSpeechCoach()" disabled>Stop</button>
+            <button class="btn btn-outline" onclick="simulateSpeechSample()">Load Sample Recording</button>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box gold">
+              <div class="kpi-val" id="wpmVal">148</div>
+              <div class="kpi-lbl">Words / Min (Target: 130–160)</div>
+            </div>
+            <div class="kpi-box gold">
+              <div class="kpi-val" id="fillerVal">2</div>
+              <div class="kpi-lbl">Filler / Hedging Words</div>
+            </div>
+            <div class="kpi-box gold">
+              <div class="kpi-val" id="paceVerdict">Balanced</div>
+              <div class="kpi-lbl">Delivery Coaching</div>
+            </div>
+          </div>
+
+          <div class="pace-bar-wrap">
+            <div class="pace-track">
+              <div class="pace-sweet-spot"></div>
+              <div class="pace-marker" id="paceMarker"></div>
+            </div>
+            <div class="pace-labels">
+              <span>Too Slow (&lt;110)</span>
+              <span>Ideal Zone (130–160 WPM)</span>
+              <span>Rushed (&gt;175)</span>
+            </div>
+          </div>
+
+          <div class="transcript-box" id="liveTranscript">
+            "During my internship in Kowloon Tong, I <span class="highlight-filler">kind of</span> led the testing phase, and <span class="highlight-filler">basically</span> we reduced transcription errors by 38% across multilingual speakers."
+          </div>
+          <p class="note-tag">Tip: Highlighted words show epistemic hedging ("kind of", "maybe", "sort of") that can unintentionally downplay your achievements.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header gold">
+            <h2>Thinking-Pause &amp; AI Interviewer Timing</h2>
+            <span class="note-tag">Video &amp; AI Screenings</span>
+          </div>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+            In automated video interviews (like HireVue), silent pauses longer than <strong>1.5 seconds</strong> can trigger premature cutoffs. Practice bridging pauses smoothly.
+          </p>
+          <div class="kpi-box gold" style="margin-bottom:14px;">
+            <div class="kpi-val" id="silenceTimer">0.0 s</div>
+            <div class="kpi-lbl" id="silenceStatus">Ready to monitor natural speaking pauses</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-gold" id="btnStartVad" onclick="startPauseMonitor()">Test Pause Timing (Mic)</button>
+            <button class="btn btn-outline" id="btnStopVad" onclick="stopPauseMonitor()" disabled>Stop Monitor</button>
+          </div>
+          <div class="feedback-item feedback-growth" style="margin-top:16px;">
+            <strong>Coaching Tip: Replace Dead Air with Bridge Phrases</strong>
+            Instead of freezing silently while thinking, use natural verbal bridges like <em>"That's a great question—the main factor was..."</em> to hold the floor confidently.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NON-VERBAL CONFIDENCE & GAZE -->
+    <section id="tab3" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header lblue">
+            <h2>Virtual Eye-Contact &amp; Framing Guide</h2>
+            <span class="note-tag">Local Browser Camera Only</span>
+          </div>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+            Keep your eyes aligned with the gold target zone near the top third of your frame. Looking down at your desk or second monitor breaks virtual rapport.
+          </p>
+
+          <div class="cam-stage">
+            <video id="webcamVideo" autoplay playsinline muted></video>
+            <div id="camPlaceholder" style="position:absolute; text-align:center; padding:20px;">
+              <p style="font-weight:600; color:#E2E8F0; margin-bottom:6px;">Camera Preview Off</p>
+              <p style="font-size:0.84rem;">Click "Start Camera Check" below to test your framing (no video is ever uploaded).</p>
+            </div>
+            <div class="eye-guide-box">
+              <span class="eye-guide-label">Ideal Eye-Level Zone</span>
+            </div>
+            <div class="timer-overlay" id="vacuumTimer">01:00</div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-lblue" id="btnStartCam" onclick="startCamera()">Start Camera Check</button>
+            <button class="btn btn-outline" id="btnStopCam" onclick="stopCamera()" disabled>Stop Camera</button>
+            <button class="btn btn-gold" onclick="togglePracticeTimer()">Start 60s Solo Answer Timer</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header lblue">
+            <h2>Virtual Presence Benchmarks</h2>
+            <span class="note-tag">Sample Session Breakdown</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-box lblue">
+              <div class="kpi-val">84%</div>
+              <div class="kpi-lbl">Lens Gaze Ratio</div>
+            </div>
+            <div class="kpi-box lblue">
+              <div class="kpi-val">2x</div>
+              <div class="kpi-lbl">Note-Glance Drops</div>
+            </div>
+            <div class="kpi-box lblue">
+              <div class="kpi-val">Centered</div>
+              <div class="kpi-lbl">Head Framing</div>
+            </div>
+          </div>
+
+          <div class="feedback-item feedback-strength">
+            <strong>Strong Opening &amp; Closing Connection</strong>
+            You looked directly at the camera lens during your greeting and final summary, reinforcing sincerity.
+          </div>
+
+          <div class="feedback-item feedback-growth">
+            <strong>60-Second "Blank Screen" Drill</strong>
+            Many students lose eye contact when there is no visual feedback from an interviewer. Use the <strong>60s Solo Answer Timer</strong> to practice speaking to a static lens without glancing down.
+          </div>
+
+          <p class="note-tag" style="margin-top:12px;">
+            <strong>Quick Setup Fix:</strong> Raise your laptop on two books so the webcam sits at eye level, and place sticky-note bullet points directly beside the lens.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab Switching Logic
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+    }
+
+    // Tab 1: Signpost / Clarity Audit
+    const SIGNPOSTS = [
+      'first', 'second', 'third', 'finally', 'specifically', 'for example',
+      'as a result', 'therefore', 'however', 'while', 'during my', 'in summary',
+      'to conclude', 'the main', 'because', 'consequently'
+    ];
+
+    function runSignpostAudit() {
+      const text = document.getElementById('signpostInput').value.trim();
+      const resultEl = document.getElementById('signpostResult');
+      if (!text) {
+        resultEl.textContent = 'Please enter a short spoken answer above to check its structure.';
+        return;
+      }
+      const lower = text.toLowerCase();
+      const found = SIGNPOSTS.filter(s => lower.includes(s));
+      const wordCount = text.split(/\s+/).length;
+
+      if (found.length >= 3) {
+        resultEl.style.color = '#065F46';
+        resultEl.textContent = `Strong structure (${wordCount} words): Detected ${found.length} clear transition markers (${found.slice(0, 4).join(', ')}). Easy for interviewers to follow.`;
+      } else {
+        resultEl.style.color = '#996600';
+        resultEl.textContent = `Needs clearer transitions (${wordCount} words): Only ${found.length} signpost phrase(s) detected. Try adding "Specifically," or "As a result," to highlight your impact.`;
+      }
+    }
+
+    function loadSamplePitch() {
+      document.getElementById('signpostInput').value =
+        'Good morning panel members. During my summer internship in Kowloon Tong, I engineered a prototype that analyzes acoustic telemetry. While standard tools misclassify Cantonese-English code-switching, our workflow reduces errors by 38%. Specifically, I coordinated four teammates to audit latency thresholds and calibrate vocal pacing. As a result, we ensured fair evaluation metrics for international candidates.';
+      runSignpostAudit();
+    }
+
+    // Tab 2: Live Speech-to-Text Pacing & Filler Coach
+    let recognition = null;
+    let sttStartTime = null;
+    const FILLERS = ['um', 'uh', 'like', 'basically', 'kind of', 'sort of', 'maybe', 'actually', 'just'];
+
+    function formatTranscript(raw) {
+      let safe = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let fillerCount = 0;
+      FILLERS.forEach(word => {
+        const regex = new RegExp(`\\b(${word})\\b`, 'gi');
+        safe = safe.replace(regex, match => {
+          fillerCount++;
+          return `<span class="highlight-filler">${match}</span>`;
+        });
+      });
+      return { html: safe, fillerCount };
+    }
+
+    function updatePacingUI(text, elapsedMinutes) {
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const wpm = elapsedMinutes > 0.05 ? Math.round(words / elapsedMinutes) : 145;
+      const { html, fillerCount } = formatTranscript(text);
+
+      document.getElementById('liveTranscript').innerHTML = html || 'Listening... speak naturally into your microphone.';
+      document.getElementById('wpmVal').textContent = wpm;
+      document.getElementById('fillerVal').textContent = fillerCount;
+
+      let verdict = 'Balanced';
+      let pct = Math.min(95, Math.max(5, ((wpm - 90) / 110) * 100));
+      if (wpm < 115) verdict = 'Too Slow';
+      else if (wpm > 165) verdict = 'Rushed';
+
+      document.getElementById('paceVerdict').textContent = verdict;
+      document.getElementById('paceMarker').style.left = pct + '%';
+    }
+
+    function startSpeechCoach() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('Live speech recognition works in Google Chrome or Microsoft Edge. Click "Load Sample Recording" to preview the coaching output.');
+        return;
+      }
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = 'en-US';
+      sttStartTime = Date.now();
+
+      recognition.onresult = event => {
+        let fullText = '';
+        for (let i = 0; i < event.results.length; i++) {
+          fullText += event.results[i].transcript + ' ';
+        }
+        const mins = (Date.now() - sttStartTime) / 60000;
+        updatePacingUI(fullText, mins);
+      };
+
+      recognition.onerror = () => stopSpeechCoach();
+      recognition.start();
+
+      document.getElementById('btnStartStt').disabled = true;
+      document.getElementById('btnStopStt').disabled = false;
+      document.getElementById('liveTranscript').textContent = 'Listening... start answering an interview question.';
+    }
+
+    function stopSpeechCoach() {
+      if (recognition) {
+        recognition.stop();
+        recognition = null;
+      }
+      document.getElementById('btnStartStt').disabled = false;
+      document.getElementById('btnStopStt').disabled = true;
+    }
+
+    function simulateSpeechSample() {
+      stopSpeechCoach();
+      const sample = 'During my internship in Kowloon Tong, I kind of led the testing phase, and basically we reduced transcription errors by 38% across multilingual speakers.';
+      updatePacingUI(sample, 0.16);
+    }
+
+    // Tab 2: Thinking-Pause Monitor (Web Audio API)
+    let audioCtx = null;
+    let micStream = null;
+    let vadInterval = null;
+    let lastSpeechTime = Date.now();
+
+    async function startPauseMonitor() {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 512;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        lastSpeechTime = Date.now();
+
+        document.getElementById('btnStartVad').disabled = true;
+        document.getElementById('btnStopVad').disabled = false;
+
+        vadInterval = setInterval(() => {
+          analyser.getByteFrequencyData(data);
+          const avg = data.reduce((a, b) => a + b, 0) / data.length;
+          if (avg > 14) {
+            lastSpeechTime = Date.now();
+            document.getElementById('silenceTimer').textContent = '0.0 s';
+            document.getElementById('silenceStatus').textContent = 'Speaking detected — holding the floor';
+            document.getElementById('silenceStatus').style.color = '#065F46';
+          } else {
+            const gap = ((Date.now() - lastSpeechTime) / 1000).toFixed(1);
+            document.getElementById('silenceTimer').textContent = gap + ' s';
+            if (gap >= 1.5) {
+              document.getElementById('silenceStatus').textContent = 'Pause > 1.5s: AI interviewer may interrupt!';
+              document.getElementById('silenceStatus').style.color = '#996600';
+            } else {
+              document.getElementById('silenceStatus').textContent = 'Natural pause window';
+              document.getElementById('silenceStatus').style.color = '#5A6577';
+            }
+          }
+        }, 100);
+      } catch (err) {
+        alert('Microphone access is needed for live pause monitoring.');
+      }
+    }
+
+    function stopPauseMonitor() {
+      clearInterval(vadInterval);
+      if (micStream) micStream.getTracks().forEach(t => t.stop());
+      if (audioCtx) audioCtx.close();
+      document.getElementById('btnStartVad').disabled = false;
+      document.getElementById('btnStopVad').disabled = true;
+      document.getElementById('silenceStatus').textContent = 'Monitor stopped';
+    }
+
+    // Tab 3: Webcam & 60s Solo Answer Timer
+    let camStream = null;
+    let practiceTimer = null;
+    let secondsLeft = 60;
+
+    async function startCamera() {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        const videoEl = document.getElementById('webcamVideo');
+        videoEl.srcObject = camStream;
+        document.getElementById('camPlaceholder').style.display = 'none';
+        document.getElementById('btnStartCam').disabled = true;
+        document.getElementById('btnStopCam').disabled = false;
+      } catch (err) {
+        alert('Unable to access webcam. Please check browser camera permissions.');
+      }
+    }
+
+    function stopCamera() {
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      document.getElementById('webcamVideo').srcObject = null;
+      document.getElementById('camPlaceholder').style.display = 'block';
+      document.getElementById('btnStartCam').disabled = false;
+      document.getElementById('btnStopCam').disabled = true;
+    }
+
+    function togglePracticeTimer() {
+      const timerEl = document.getElementById('vacuumTimer');
+      if (practiceTimer) {
+        clearInterval(practiceTimer);
+        practiceTimer = null;
+        secondsLeft = 60;
+        timerEl.textContent = '01:00';
+        return;
+      }
+      secondsLeft = 60;
+      practiceTimer = setInterval(() => {
+        secondsLeft--;
+        const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const secs = String(secondsLeft % 60).padStart(2, '0');
+        timerEl.textContent = `${mins}:${secs}`;
+        if (secondsLeft <= 0) {
+          clearInterval(practiceTimer);
+          practiceTimer = null;
+          timerEl.textContent = 'Done!';
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
